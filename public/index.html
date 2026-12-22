@@ -94,3 +94,36 @@ fetch('/api/products').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{prod
   $('list').innerHTML=products.map(p=>`<a class="card" href="#p/${esc(p.slug)}">${pic(p.images[0],p.name)}<p><b>${esc(p.name)}</b><span>From ${money(Math.min(...p.variants.map(v=>v.unitPrice.value)))}</span></p></a>`).join('')||'<p>No products yet.</p>';route()})
 .catch(()=>{status='Products could not be loaded. Please refresh.';$('list').textContent=status;route()});
 </script>
+<!-- Cherry Blossom Pink Squiggle Background -->
+<style>
+  body {
+    background-color: #FFFFFF !important;
+  }
+  .kova-squiggle-bg {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+  .kova-squiggle-bg svg {
+    width: 100%;
+    height: auto;
+    min-height: 280px;
+  }
+</style>
+
+<div class="kova-squiggle-bg" aria-hidden="true">
+<svg viewBox="0 0 1440 420" fill="none" preserveAspectRatio="none">
+    <path
+      d="M-40 245 C 120 230, 260 190, 410 225 C 530 255, 610 245, 710 165 C 805 90, 895 105, 920 195 C 945 275, 1065 275, 1165 205 C 1265 135, 1385 160, 1480 220"
+      stroke="#FFB7C5"
+      stroke-width="58"
+      stroke-linecap="round"
+    />
+  </svg>
+</div>
